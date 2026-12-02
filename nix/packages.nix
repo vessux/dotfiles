@@ -55,6 +55,7 @@ in
     bat
     bun
     cmake
+    cosign
     dotnet-sdk
     eza
     fd
@@ -87,6 +88,7 @@ in
 
     # System utilities
     dust
+    htop
     lazydocker
     lazygit
     librsvg
@@ -95,6 +97,7 @@ in
     pinentry_mac        # GUI pinentry fallback used by pinentry-rbw-touchid
     pinentry-rbw-touchid # Touch-ID-gated pinentry that backs rbw (./pkgs)
     podman
+    poppler-utils        # pdftotext / pdftoppm for shells and agents
     rbw-touchid          # rbw client + agent, wrapped to label the unlock popup
     starship
     terminal-notifier
@@ -113,7 +116,7 @@ in
 
   # Homebrew CLI formulae kept on brew on purpose:
   #   mise  — fast calver; brew stays fresher than nixpkgs
-  #   beads — nixpkgs lags a major (steveyegge/beads); dolt + icu4c@78 ride along
+  #   beads — nixpkgs lags a major (steveyegge/beads); dolt + icu4c@79 ride along
   #   llama.cpp — multiple builds/day; brew runs ~700 builds ahead of nixpkgs,
   #           and freshness matters for model/perf support (replaced ollama)
   #   pi-coding-agent — fast-moving coding-agent CLI; Homebrew packages the
@@ -147,6 +150,7 @@ in
     "ghostty"
     "lens"
     "orbstack"
+    "postman"
     "sublime-text"
     "visual-studio-code"
 
@@ -169,6 +173,7 @@ in
     # Utilities
     "cheatsheet"
     "datovka"
+    "infinitary-labs/tap/infinitary"
     "karabiner-elements"
     "keka"
     "kekaexternalhelper"

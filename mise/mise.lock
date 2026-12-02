@@ -85,6 +85,48 @@ url = "https://github.com/backnotprop/plannotator/releases/download/v0.19.27/pla
 url_api = "https://api.github.com/repos/backnotprop/plannotator/releases/assets/437645037"
 provenance = "github-attestations"
 
+[[tools."github:h4ckf0r0day/obscura"]]
+version = "0.2.1"
+backend = "github:h4ckf0r0day/obscura"
+
+[tools."github:h4ckf0r0day/obscura".options]
+asset_pattern = "obscura-aarch64-macos.tar.gz"
+
+[tools."github:h4ckf0r0day/obscura"."platforms.linux-arm64"]
+checksum = "sha256:5233da6426ec16667d7e4374b824189c6dfb3b325e5cf3fb5f04c7bc48b52a0f"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.1/obscura-aarch64-macos.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/526272748"
+
+[tools."github:h4ckf0r0day/obscura"."platforms.linux-arm64-musl"]
+checksum = "sha256:5233da6426ec16667d7e4374b824189c6dfb3b325e5cf3fb5f04c7bc48b52a0f"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.1/obscura-aarch64-macos.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/526272748"
+
+[tools."github:h4ckf0r0day/obscura"."platforms.linux-x64"]
+checksum = "sha256:5233da6426ec16667d7e4374b824189c6dfb3b325e5cf3fb5f04c7bc48b52a0f"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.1/obscura-aarch64-macos.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/526272748"
+
+[tools."github:h4ckf0r0day/obscura"."platforms.linux-x64-musl"]
+checksum = "sha256:5233da6426ec16667d7e4374b824189c6dfb3b325e5cf3fb5f04c7bc48b52a0f"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.1/obscura-aarch64-macos.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/526272748"
+
+[tools."github:h4ckf0r0day/obscura"."platforms.macos-arm64"]
+checksum = "sha256:5233da6426ec16667d7e4374b824189c6dfb3b325e5cf3fb5f04c7bc48b52a0f"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.1/obscura-aarch64-macos.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/526272748"
+
+[tools."github:h4ckf0r0day/obscura"."platforms.macos-x64"]
+checksum = "sha256:5233da6426ec16667d7e4374b824189c6dfb3b325e5cf3fb5f04c7bc48b52a0f"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.1/obscura-aarch64-macos.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/526272748"
+
+[tools."github:h4ckf0r0day/obscura"."platforms.windows-x64"]
+checksum = "sha256:5233da6426ec16667d7e4374b824189c6dfb3b325e5cf3fb5f04c7bc48b52a0f"
+url = "https://github.com/h4ckf0r0day/obscura/releases/download/v0.2.1/obscura-aarch64-macos.tar.gz"
+url_api = "https://api.github.com/repos/h4ckf0r0day/obscura/releases/assets/526272748"
+
 [[tools."github:oven-sh/bun"]]
 version = "bun-v1.3.14"
 backend = "github:oven-sh/bun"

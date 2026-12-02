@@ -20,6 +20,31 @@ uv = "latest"
 # (was 0.19.24); bump explicitly here or via `mise up github:backnotprop/plannotator`.
 "github:backnotprop/plannotator" = { version = "0.19.27", os = ["macos"] }
 
+# obscura — headless-browser-as-a-binary (Rust; screenshots/DOM asserts without
+# a Chromium install). Already installed on devbox via ansible
+# (devbox_github_release_tools, roles/devbox/defaults/main.yml) — this entry is
+# the Mac side, kept separate on purpose: this config.toml is stowed to BOTH
+# boxes, so `os = ["macos"]` is what stops it from also trying to install here
+# on devbox and fighting the ansible-managed /usr/local/bin/obscura (which pins
+# its own asset + sha256 + the extra obscura-worker binary — mise has no way to
+# express that same pin set). Devbox keeps being sourced from the ansible role;
+# this is Mac-only.
+# `os` is load-bearing, not cosmetic scoping: `asset_pattern` is a plain string,
+# not templated per-platform, so mise.lock records the SAME macos tarball as
+# the resolved asset under every platform key (linux-arm64/x64, windows, ...).
+# If the `os` gate were ever dropped, `mise install` on devbox would unpack a
+# macOS binary rather than 404ing. Don't remove it without adding a real
+# per-platform asset_pattern.
+# asset_pattern pins the RENDER build for the same reason as the devbox pin:
+# each release ships four variants per platform (bare, -stealth, -no-render,
+# -no-render-stealth), and auto-detection could silently land on a no-render
+# build, which drops the one capability (screenshots) this tool is here for.
+# aarch64 hardcoded, not autodetected: this Mac is Apple Silicon.
+# Version matched to the devbox pin (0.2.1) so behavior/fidelity caveats
+# (TOOLING.md: UA spoofed as Chrome/143 but not Blink; `backdrop-filter` does
+# not render) apply identically on both boxes — bump both together.
+"github:h4ckf0r0day/obscura" = { version = "0.2.1", os = ["macos"], asset_pattern = "obscura-aarch64-macos.tar.gz" }
+
 # markitdown — local rich files (PDF/docx/pptx/xlsx) -> markdown, for handing
 # readable sources to agents (the `md` zsh fn in zsh/.zshrc). pipx backend driven
 # by uv (see [settings.pipx] below) since there's no pipx on this box. Document-
