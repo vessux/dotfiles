@@ -234,10 +234,15 @@
         # the launchd agent above runs. Check-then-act on the installed version
         # so a rebuild reinstalls only on a version bump, rather than reaching
         # out to the npm registry on every activation.
+        #
+        # The probe reads package.json with jq, not the mise node shim: activate
+        # runs as root under `env -i` with HOME=/var/root, where mise has no
+        # node, so a node probe printed nothing and every rebuild reinstalled.
+        # A missing or unreadable package.json still prints nothing -> install.
         sudo -u ${username} /usr/bin/env HOME=${homeDirectory} \
           mkdir -p ${bbClientPrefix} || true
-        if [ "$(${homeDirectory}/.local/share/mise/shims/node -p \
-              "require('${bbClientPrefix}/node_modules/bb-app/package.json').version" \
+        if [ "$(${pkgs.jq}/bin/jq -r .version \
+              ${bbClientPrefix}/node_modules/bb-app/package.json \
               2>/dev/null)" != "${bbVersion}" ]; then
           sudo -u ${username} /usr/bin/env HOME=${homeDirectory} \
             ${homeDirectory}/.local/share/mise/shims/npm install \
