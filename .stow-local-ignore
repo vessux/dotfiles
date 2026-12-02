@@ -9,6 +9,8 @@ tmp_config.json
 
 # repo-meta: repo plumbing, never app config — keep off ~/.config on every machine
 ^AGENTS\.md$
+^CONTEXT-MAP\.md$
+^justfile$
 ^\.github$
 ^\.beads$
 ^\.claude$
