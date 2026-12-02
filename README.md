@@ -89,8 +89,8 @@ instead:
   only when absent — the app rewrites that file whenever you use
   **Window > Server**, and clobbering it every rebuild would revert your choice.
 
-Two environment variables in the agent are load-bearing, both learned the hard
-way:
+Several environment variables in the agent are load-bearing, all learned the
+hard way:
 
 - `CLAUDE_CONFIG_DIR` is set **explicitly**, not inherited. `environment.variables`
   reaches shells via `/etc/zshenv` but not launchd, so `launchctl getenv
@@ -99,11 +99,21 @@ way:
 - `BB_CLAUDE_CODE_EXECUTABLE` points at the real binary so provider calls bypass
   the Umbel shim, which otherwise fails with `bundle 'clerk-discovery' not found`
   and surfaces only as a thread that never starts.
+- `PI_CODING_AGENT_DIR`, `PI_CODING_AGENT_SESSION_DIR` and
+  `PI_SKIP_VERSION_CHECK` close the same launchd gap for Pi, which fails more
+  quietly: without them a bb-spawned `pi` falls back to `~/.pi/agent`, whose
+  `auth.json` is `{}`, so `bb provider models pi` reports "No models
+  available" while `pi` itself exits 0.
 
 Keep `bbVersion` in `nix/flake.nix` in step with `bb_server_version` in the
 homelab repo's `roles/bb_server`: server and host daemons speak a versioned
-protocol, and on a mismatch the daemon re-downloads the server's build on every
-connect.
+protocol, and a mismatch is terminal. The server rejects every daemon session
+and this Mac simply stops appearing as a machine. Nothing repairs that on its
+own: the agent deliberately runs without `--auto-update`, which cannot work
+under launchd (the comment on the agent in `nix/flake.nix` explains why), so
+the pin is the only thing keeping the two in step. `just bb-update` in the
+homelab repo moves `bb_server_version` and warns when `bbVersion` here has
+fallen behind.
 
 The devbox side — server, unit, tailnet publication — is Ansible's job, not
 this repo's. There is deliberately no stowed `bb/` package and no systemd
@@ -209,7 +219,6 @@ All configurations are symlinked to `~/.config/` via Stow:
 ~/.config/
 ├── atuin/          # Shell history configuration
 ├── bat/            # Syntax highlighter configuration
-├── bb/             # BB config plus ignored local runtime state (BB_DATA_DIR)
 ├── bin/            # Reusable repo scripts on PATH (see ADR 0001)
 ├── ccstatusline/   # Claude Code status line configuration
 ├── claude-code/    # Claude Code app configuration
@@ -227,7 +236,6 @@ All configurations are symlinked to `~/.config/` via Stow:
 ├── nvim/           # Neovim configuration
 ├── pi/             # Pi coding agent config (PI_CODING_AGENT_DIR)
 ├── starship/       # Shell prompt configuration
-├── systemd/        # Linux user-service drop-ins
 ├── tmux/           # Terminal multiplexer configuration
 ├── umbel/          # Claude Code bundles (skills, hooks, MCP servers)
 ├── yazi/           # File manager configuration
