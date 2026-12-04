@@ -68,6 +68,8 @@ __pycache__/
 .dolt/
 *.db
 .beads-credential-key
+# bd's root-level gate lock. The .beads/.gitignore patterns only apply under .beads/.
+.beads.gate.lock
 # Two intentional overrides of beads' tracked-by-default files: the Dolt DB is
 # the source of truth (synced to the git remote via refs/dolt/data), so —
 #   - issues.jsonl: a ~60s-rewritten export, churny and redundant with Dolt.

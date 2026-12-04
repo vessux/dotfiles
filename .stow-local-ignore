@@ -13,6 +13,7 @@ tmp_config.json
 ^justfile$
 ^\.github$
 ^\.beads$
+^\.beads\.gate\.lock$
 ^\.claude$
 ^CLAUDE\.md$
 ^docs$
