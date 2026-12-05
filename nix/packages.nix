@@ -146,6 +146,11 @@ in
     "zen"
 
     # Development
+    # antigravity-cli provides `agy`, for terminal use here: Infinitary 0.8.14
+    # does not use it on this Mac. The cask turns agy's self-update off, so
+    # `brew upgrade --cask antigravity-cli` updates it. Keep its version in step
+    # with `devbox_antigravity_version` in the homelab repo.
+    "antigravity-cli"
     "claude"
     "ghostty"
     "lens"
